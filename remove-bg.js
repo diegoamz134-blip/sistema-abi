@@ -1,5 +1,4 @@
-const { Jimp } = require('jimp');
-const fs = require('fs');
+import { Jimp } from 'jimp';
 
 async function processImage() {
   try {

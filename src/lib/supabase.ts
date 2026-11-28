@@ -1,6 +1,21 @@
-import { createClient } from '@supabase/supabase-js';
+import { createBrowserClient } from '@supabase/ssr';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { getSupabaseConfig } from './supabase-config';
 
-export const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL as string,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string
-);
+let client: SupabaseClient | undefined;
+export function getSupabaseBrowserClient() {
+  if (!client) {
+    const { url, key } = getSupabaseConfig();
+    client = createBrowserClient(url, key);
+  }
+  return client;
+}
+
+// Importing a page must not initialize a connection during prerendering.
+export const supabase = new Proxy({} as SupabaseClient, {
+  get(_target, property) {
+    const instance = getSupabaseBrowserClient();
+    const value = Reflect.get(instance, property);
+    return typeof value === 'function' ? value.bind(instance) : value;
+  },
+});

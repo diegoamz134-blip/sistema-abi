@@ -23,9 +23,10 @@ export interface Paciente {
   tiempo_tenencia?: string;
   dieta?: string;
   habitat?: string;
-  foto_url?: string;
-  fecha_nacimiento?: string;
-  peso?: number;
+  foto_url?: string | null;
+  foto_preview_url?: string;
+  fecha_nacimiento?: string | null;
+  peso?: number | null;
   created_at: string;
 }
 
@@ -67,6 +68,7 @@ export interface ArticuloInventario {
 
 export interface Cita {
   id: string;
+  paciente_id?: string | null;
   mascota: string;
   telefono?: string;
   direccion?: string;

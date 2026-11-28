@@ -1,12 +1,13 @@
 "use client";
 
-import { ReactNode } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { type ReactNode, useRef, useState } from 'react';
+import { toast } from 'sonner';
+import ModalBase from './ModalBase';
 
 interface ConfirmDialogProps {
   open: boolean;
   onClose: () => void;
-  onConfirm: () => void;
+  onConfirm: () => void | Promise<void>;
   icon: ReactNode;
   title: string;
   message: ReactNode;
@@ -15,67 +16,28 @@ interface ConfirmDialogProps {
   confirmColor?: 'rose' | 'emerald';
 }
 
-export default function ConfirmDialog({
-  open,
-  onClose,
-  onConfirm,
-  icon,
-  title,
-  message,
-  confirmText = "Confirmar",
-  cancelText = "Cancelar",
-  confirmColor = "rose",
-}: ConfirmDialogProps) {
-  const colorStyles = {
-    rose: {
-      iconBg: "bg-rose-50 border-rose-100",
-      button: "bg-rose-500 shadow-[0_4px_15px_rgba(244,63,94,0.3)] hover:shadow-[0_8px_20px_rgba(244,63,94,0.4)]",
-    },
-    emerald: {
-      iconBg: "bg-emerald-50 border-emerald-100",
-      button: "bg-emerald-500 shadow-[0_4px_15px_rgba(16,185,129,0.3)] hover:shadow-[0_8px_20px_rgba(16,185,129,0.4)]",
-    },
+export default function ConfirmDialog({ open, onClose, onConfirm, icon, title, message, confirmText = 'Confirmar', cancelText = 'Cancelar', confirmColor = 'rose' }: ConfirmDialogProps) {
+  const [pending, setPending] = useState(false);
+  const lock = useRef(false);
+  const close = () => { if (!lock.current) onClose(); };
+  const confirm = async () => {
+    if (lock.current) return;
+    lock.current = true; setPending(true);
+    try { await onConfirm(); }
+    catch { toast.error('No se pudo completar la operación. Intenta nuevamente.'); }
+    finally { lock.current = false; setPending(false); }
   };
-
-  const styles = colorStyles[confirmColor];
-
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[400] bg-[#3b3a62]/30 backdrop-blur-sm flex items-center justify-center p-4"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            className="bg-white/95 backdrop-blur-2xl rounded-[2.5rem] p-8 md:p-10 max-w-sm w-full shadow-[0_20px_80px_rgba(59,58,98,0.2)] border border-[#fcfcfd] text-center relative overflow-hidden"
-          >
-            <div className={`w-16 h-16 rounded-[1.2rem] ${styles.iconBg} border mx-auto flex items-center justify-center mb-6 shadow-sm`}>
-              {icon}
-            </div>
-            <h3 className="text-xl font-medium text-[#3b3a62] mb-2">{title}</h3>
-            <div className="text-[14px] text-[#a0a0b2] font-light mb-8">{message}</div>
-            <div className="flex gap-3">
-              <button
-                onClick={onClose}
-                className="flex-1 py-3.5 rounded-2xl font-medium text-[#a0a0b2] bg-slate-50 hover:bg-slate-100 transition-colors shadow-sm"
-              >
-                {cancelText}
-              </button>
-              <button
-                onClick={onConfirm}
-                className={`flex-1 py-3.5 rounded-2xl font-medium text-white transition-all shadow-sm active:scale-95 ${styles.button}`}
-              >
-                {confirmText}
-              </button>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+  const iconClass = confirmColor === 'rose' ? 'bg-[var(--color-danger-soft)] border-[var(--color-border)]' : 'bg-[var(--color-success-soft)] border-[var(--color-sage)]';
+  const buttonClass = confirmColor === 'rose' ? 'bg-[var(--color-primary)]' : 'bg-[var(--color-primary)]';
+  return <ModalBase open={open} onClose={close} maxWidth="max-w-sm" zIndex={400}>
+    <div className="text-center break-words">
+      <div className={'w-16 h-16 rounded-2xl border mx-auto flex items-center justify-center mb-6 ' + iconClass}>{icon}</div>
+      <h3 className="text-xl font-medium text-[var(--color-ink)] mb-2">{title}</h3>
+      <div className="text-sm text-[var(--color-muted)] mb-8">{message}</div>
+      <div className="flex gap-3">
+        <button type="button" disabled={pending} onClick={close} className="flex-1 py-3 rounded-2xl bg-[var(--color-cream)] text-[var(--color-muted)] disabled:opacity-50">{cancelText}</button>
+        <button type="button" disabled={pending} onClick={confirm} className={'flex-1 py-3 rounded-2xl text-white disabled:opacity-50 ' + buttonClass}>{pending ? 'Procesando…' : confirmText}</button>
+      </div>
+    </div>
+  </ModalBase>;
 }
