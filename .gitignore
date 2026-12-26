@@ -35,8 +35,13 @@ yarn-error.log*
 # Private environment files, including examples
 .env*
 
-# Private Supabase scripts and configuration
-/supabase/
+# Private Supabase scripts and configuration; only synthetic demo scripts are shared
+/supabase/*
+!/supabase/ventas-demo-octubre-noviembre-2026.sql
+!/supabase/ventas-demo-diciembre-2026.sql
+!/supabase/eliminar-ventas-demo-octubre-noviembre-diciembre-2026.sql
+!/supabase/revisar-catalogo-ventas-demo.sql
+!/supabase/README-demostracion.md
 
 # vercel
 .vercel

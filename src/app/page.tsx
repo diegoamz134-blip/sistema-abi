@@ -130,11 +130,12 @@ export default function PaginaInicio() {
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1,   opacity: 1 }}
               transition={{ delay: 0.2, duration: 0.5, type: "spring" }}
-              className="w-20 h-20 rounded-[1.5rem] bg-gradient-to-br from-[var(--color-primary-light)] to-[var(--color-accent-light)] border border-[var(--color-border)] shadow-sm flex items-center justify-center mb-5 overflow-hidden"
+              className="w-52 sm:w-60 max-w-full mb-5"
             >
-              <NextImage loading="eager" unoptimized width={400} height={400}                 src="/icons/logo-transparent.png"
-                alt="Logo Dra Exotic"
-                className="w-16 h-16 object-contain"
+              <NextImage loading="eager" width={1577} height={997} sizes="(min-width: 640px) 240px, 208px"
+                src="/icons/logo-alvarez-exotico.png"
+                alt="Veterinaria Alvarez Exótico"
+                className="w-full h-auto object-contain"
               />
             </motion.div>
 

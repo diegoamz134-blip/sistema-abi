@@ -62,16 +62,17 @@ export default function VentasPage() {
 
     // Cargar Logo
     const img = new Image();
-    img.src = '/icons/logo.jpg'; // O '/icons/logo-transparent.png' si prefieres
-    await new Promise((resolve) => {
-      img.onload = resolve;
-      img.onerror = resolve; // Continuar aunque falle
+    await new Promise<void>((resolve) => {
+      img.onload = () => resolve();
+      img.onerror = () => resolve(); // Continuar aunque falle
+      img.src = '/icons/logo-alvarez-exotico.png';
     });
 
     if (img.complete && img.naturalHeight !== 0) {
-      // Centrar el logo (ancho 80, logo 30 -> x = 25)
-      doc.addImage(img, 'JPEG', 25, 5, 30, 30);
-      currentY = 40;
+      const logoWidth = 42;
+      const logoHeight = logoWidth * img.naturalHeight / img.naturalWidth;
+      doc.addImage(img, 'PNG', (80 - logoWidth) / 2, 5, logoWidth, logoHeight, undefined, 'FAST');
+      currentY = 10 + logoHeight;
     }
 
     doc.setFont("helvetica", "bold");

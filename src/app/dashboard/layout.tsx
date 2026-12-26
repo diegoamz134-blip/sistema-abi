@@ -93,7 +93,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       {/* ─── SIDEBAR FLOTANTE ─── */}
       <aside className={`
         fixed z-[200] h-[calc(100vh-2rem)] my-4 ml-4
-        w-[240px] flex flex-col
+        w-[264px] flex flex-col
         bg-white
         rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)]
         border border-[var(--color-border)]
@@ -106,9 +106,9 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         </button>
 
         {/* ── Perfil / Logo ── */}
-        <div className="pt-10 pb-6 px-5 flex flex-col items-center border-b border-[var(--color-border)]/50">
-          <div className="w-32 mb-2">
-            <NextImage loading="eager" unoptimized width={400} height={400} src="/icons/logo-transparent.png" alt="Logo Veterinaria" className="w-full h-auto object-contain" />
+        <div className="pt-7 pb-5 px-5 flex flex-col items-center border-b border-[var(--color-border)]/50">
+          <div className="w-full mb-2">
+            <NextImage loading="eager" width={1577} height={997} sizes="224px" src="/icons/logo-alvarez-exotico.png" alt="Veterinaria Alvarez Exótico" className="w-full h-auto object-contain" />
           </div>
 
           <div className="flex items-center gap-2 mt-2 bg-[var(--color-accent-light)] px-3 py-1.5 rounded-full border border-[var(--color-border)] shadow-sm">
@@ -145,7 +145,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       </aside>
 
       {/* ─── CONTENIDO PRINCIPAL ─── */}
-      <div className="flex-1 flex flex-col min-h-screen md:pl-[272px] w-full max-w-full overflow-x-hidden min-w-0">
+      <div className="flex-1 flex flex-col min-h-screen md:pl-[296px] w-full max-w-full overflow-x-hidden min-w-0">
 
         {/* Header flotante */}
         <div className="sticky top-0 z-20 px-4 pt-4 pb-2 pointer-events-none">

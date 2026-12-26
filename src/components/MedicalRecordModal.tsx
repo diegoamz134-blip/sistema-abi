@@ -253,15 +253,15 @@ export default function MedicalRecordModal({ paciente, onClose }: Props) {
     
     // Cargar Logo
     const img = new Image();
-    img.src = '/icons/logo-transparent.png';
-    await new Promise((resolve) => {
-      img.onload = resolve;
-      img.onerror = resolve; // Continue even if image fails
+    await new Promise<void>((resolve) => {
+      img.onload = () => resolve();
+      img.onerror = () => resolve(); // Continue even if image fails
+      img.src = '/icons/logo-alvarez-exotico.png';
     });
 
     if (img.complete && img.naturalHeight !== 0) {
       // Dibujar logo arriba a la derecha
-      doc.addImage(img, 'PNG', 160, 10, 30, 30);
+      doc.addImage(img, 'PNG', 154, 7, 36, 36 * img.naturalHeight / img.naturalWidth, undefined, 'FAST');
     }
     
     // Título y Cabecera
